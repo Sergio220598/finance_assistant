@@ -1,0 +1,9 @@
+azure-ai-projects
+azure-identity
+requests
+fastapi 
+uvicorn 
+pydantic
+chainlit
+requests
+python-dotenv
