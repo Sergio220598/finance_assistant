@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    networks:
+      - ai_network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "8001:8001"
+    environment:
+      # Aquí le decimos al frontend cómo se llama la máquina del backend en la red interna
+      - API_URL=http://backend:8000/chat
+    depends_on:
+      - backend
+    networks:
+      - ai_network
+
+networks:
+  ai_network:
+    driver: bridge
